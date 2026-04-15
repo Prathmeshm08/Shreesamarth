@@ -1,25 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+// App.js
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
+import HomePage from "./pages/HomePage";
+// import About from "./pages/About";
+import ClientsPage from "./pages/ClientsPage";
+// import Services from "./pages/Services";
+import Products from "./pages/Products";
+import Gallery from "./pages/Gallery";
+import ContactPage from "./pages/ContactPage";
+import Admin from "./pages/Admin";
+import ScrollManager from "./components/ScrollManager";
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <ScrollManager />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        {/* <Route path="/about" element={<About />} /> */}
+        <Route path="/clients" element={<ClientsPage />} />
+        {/* <Route path="/services" element={<Services />} /> */}
+        <Route path="/products" element={<Products />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/admin" element={<Admin />} />
+      </Routes>
+    </>
   );
-}
+};
 
 export default App;
